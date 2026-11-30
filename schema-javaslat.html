@@ -1,0 +1,111 @@
+<!--
+  SÉMA-JAVASLAT a haroselectric.hu főoldalára (<head> vagy a </body> elé, a jelenlegi <script>-ek mellé).
+
+  FONTOS, amit ebbe TUDATOSAN NEM tettem bele:
+  - AggregateRating / Review típust NEM adtam hozzá. A Google irányelvei szerint a saját
+    oldaladon a saját szolgáltatásodra vonatkozó, saját magad által begyűjtött vélemények
+    csillagos ("self-serving reviews") jelölése TILOS — ezért ezt kihagytam, nehogy
+    irányelvsértés legyen. A véleményeket a Google Cégprofilban és ott jelenítsd meg csillaggal,
+    az már jogszerű forrás.
+  - FAQPage jelölést betettem, mert a kérdések ténylegesen megvannak a weboldaladon,
+    DE: a Google 2024 óta a legtöbb oldalnál nem jelenít meg bővített FAQ-találatot a
+    keresésben, csak hivatalos/kormányzati oldalaknál. Vagyis ettől valószínűleg NEM lesz
+    szebb a Google-találatod, de attól még helyes és ingyenes adatjelölés, ha már ott a
+    tartalom. Ne várj tőle látványos eredményt.
+  - Címet (utcát, házszámot) NEM tettem bele, mert a weboldaladon jelenleg nincs
+    nyilvánosan feltüntetve fizikai cím (a szolgáltatás kiszállásos). Ha fel akarod tüntetni,
+    azt külön döntsd el — ez adatvédelmi kérdés is.
+  - Csak azokat az adatokat (árak, telefonszám, FAQ-szöveg) használtam, amik MÁR most is
+    szerepelnek a weboldaladon. Semmi újat nem állítottam.
+
+  BEILLESZTÉS: ezt a kódot egy fejlesztő/Te illeszted be a HTML-be a GitHub-feltöltés
+  előtt, a szokásos folyamat szerint. Én nem nyúlok a GitHub-repóhoz.
+-->
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Electrician",
+      "@id": "https://haroselectric.hu/#organization",
+      "name": "Haros Electric Hungary",
+      "url": "https://haroselectric.hu/",
+      "telephone": "+36708029138",
+      "email": "haroselectric@gmail.com",
+      "areaServed": [
+        { "@type": "City", "name": "Budapest" },
+        { "@type": "AdministrativeArea", "name": "Pest megye" }
+      ],
+      "priceRange": "50000-100000 HUF",
+      "sameAs": [
+        "https://www.facebook.com/profile.php?id=100064488827755",
+        "https://www.linkedin.com/in/laszlo-haros-53323683"
+      ]
+    },
+    {
+      "@type": "Service",
+      "name": "Villamos biztonsági felülvizsgálat (VBF)",
+      "serviceType": "Villamos biztonsági felülvizsgálat",
+      "provider": { "@id": "https://haroselectric.hu/#organization" },
+      "areaServed": [
+        { "@type": "City", "name": "Budapest" },
+        { "@type": "AdministrativeArea", "name": "Pest megye" }
+      ],
+      "description": "Villamos biztonsági felülvizsgálat (VBF) lakások, társasházak, irodák és ipari ingatlanok részére, az MSZ HD 60364 szabvány szerint. Minősítő irat és mérési jegyzőkönyv 48 órán belül.",
+      "offers": {
+        "@type": "AggregateOffer",
+        "priceCurrency": "HUF",
+        "lowPrice": "50000",
+        "highPrice": "100000",
+        "offerCount": "6"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Mikor kötelező a villamos biztonsági felülvizsgálat?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Lakás eladásakor és bérbeadásakor a 40/2017. (XII. 4.) NGM rendelet alapján kötelező igazolni a VBF-et, kivéve ha van 6 évnél nem régebbi érvényes felülvizsgálati dokumentáció."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Mennyi ideig tart a helyszíni felülvizsgálat?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Egy átlagos, 60-90 négyzetméteres lakás felülvizsgálata körülbelül 1,5-2 órát vesz igénybe, nagyobb ingatlanoknál ennél tovább tart."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Milyen dokumentumot kapok a felülvizsgálat után?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Minősítő iratot és mérési jegyzőkönyvet kap az ügyfél, fotódokumentációval, 48 órán belül. Ezek felhasználhatók eladásnál, bérbeadásnál és biztosítónál."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Dolgoznak Budapesten kívül is?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Igen, Budapesten és Pest megye nagy részén is vállalunk felülvizsgálatot, külön kiszállási díj nélkül."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Mi történik, ha hibát találnak a felülvizsgálat során?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A talált hibákat jelezzük, és megbeszéljük a javítási lehetőségeket. A hiba megtalálása nem akadálya az eladásnak vagy bérbeadásnak, az ismert állapottal is lebonyolítható az ügylet."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
